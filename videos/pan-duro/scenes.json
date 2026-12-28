@@ -1,0 +1,260 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Short in Spanish: why yesterday's bread goes stale, explained by Dona Rosa the baker to four customers, each with a different voice. 2.5D cartoon look: flat drawn characters in a painted bakery stall on a small plaza; varied camera shots; golden-hour group ending.",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "question",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "¿Por qué el pan de ayer quedó duro?",
+   "highlight": "duro",
+   "visual": "crane down from the sunny plaza to Lucas at the bakery counter asking Dona Rosa; the hero loaf on the cutting board",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "pregunta",
+     "at": 2,
+     "sfx": "thump",
+     "t": 1.886
+    },
+    {
+     "id": "duro",
+     "at": 9,
+     "sfx": "pop",
+     "t": 3.349
+    }
+   ],
+   "transition": "cut",
+   "t0": 0,
+   "t1": 4.495
+  },
+  {
+   "id": "almidon",
+   "from": 10,
+   "type": "process",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "El almidón atrapa el agua",
+   "highlight": "almidón",
+   "visual": "close-up of Dona Rosa by the counter explaining; drops of water pop around her, then a snowflake sparkle as she lets go",
+   "ambience": [
+    "room"
+   ],
+   "mood": "calm",
+   "keys": [
+    {
+     "id": "almidon",
+     "at": 12,
+     "sfx": "shimmer",
+     "t": 5.21
+    },
+    {
+     "id": "suelta",
+     "at": 22,
+     "sfx": "pop",
+     "t": 8.611
+    }
+   ],
+   "transition": "cut",
+   "t0": 4.495,
+   "t1": 9.926
+  },
+  {
+   "id": "nevera",
+   "from": 23,
+   "type": "question",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "¿Y el frío de la nevera?",
+   "highlight": "nevera",
+   "visual": "low angle on Valentina next to the mint retro fridge; a question bubble pops above her and a snowflake drifts by the fridge",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "nevera",
+     "at": 28,
+     "sfx": "tick",
+     "t": 10.986
+    }
+   ],
+   "transition": "cut",
+   "t0": 9.926,
+   "t1": 12.37
+  },
+  {
+   "id": "frio",
+   "from": 29,
+   "type": "process",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "Mejor fresco o al congelador",
+   "highlight": "congelador",
+   "visual": "camera pans from Dona Rosa at the counter to the chest freezer by the oven; snowflakes and cold puff over the freezer",
+   "ambience": [
+    "room"
+   ],
+   "mood": "calm",
+   "keys": [
+    {
+     "id": "endurece",
+     "at": 30,
+     "sfx": "tick",
+     "t": 12.809
+    },
+    {
+     "id": "congelador",
+     "at": 37,
+     "sfx": "pop",
+     "t": 16.785
+    }
+   ],
+   "transition": "cut",
+   "t0": 12.37,
+   "t1": 18.333
+  },
+  {
+   "id": "tostada",
+   "from": 38,
+   "type": "question",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "¿Y si lo tostamos?",
+   "highlight": "tostamos",
+   "visual": "medium shot of Tomas beside the counter with the red toaster; a question bubble pops above him",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "tostamos",
+     "at": 41,
+     "sfx": "pop",
+     "t": 18.967
+    }
+   ],
+   "transition": "cut",
+   "t0": 18.333,
+   "t1": 20.57
+  },
+  {
+   "id": "calor",
+   "from": 42,
+   "type": "process",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "El calor lo ablanda",
+   "highlight": "ablanda",
+   "visual": "close on the red toaster: the toast pops up golden with heat waves and a soft glow; Dona Rosa smiles behind the counter",
+   "ambience": [
+    "room"
+   ],
+   "mood": "playful",
+   "keys": [
+    {
+     "id": "calor",
+     "at": 43,
+     "sfx": "whoosh",
+     "t": 20.966
+    },
+    {
+     "id": "ablanda",
+     "at": 45,
+     "sfx": "pop",
+     "t": 21.562
+    }
+   ],
+   "transition": "cut",
+   "t0": 20.57,
+   "t1": 22.988
+  },
+  {
+   "id": "duro",
+   "from": 46,
+   "type": "process",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "El pan duro no está dañado",
+   "highlight": "dañado",
+   "visual": "camera starts on the hero loaf on the cutting board and rises to Dona Rosa; a check mark and snowflake pop beside her as the bread is only dry",
+   "ambience": [
+    "room"
+   ],
+   "mood": "wonder",
+   "keys": [
+    {
+     "id": "danado",
+     "at": 51,
+     "sfx": "pop",
+     "t": 24.43
+    },
+    {
+     "id": "seco",
+     "at": 54,
+     "sfx": "shimmer",
+     "t": 25.797
+    }
+   ],
+   "transition": "cut",
+   "t0": 22.988,
+   "t1": 27.038
+  },
+  {
+   "id": "comer",
+   "from": 55,
+   "type": "question",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "¿Todavía se puede comer?",
+   "highlight": "comer",
+   "visual": "three-quarter shot from the right on Don Julian asking, with Dona Rosa behind the counter; a question bubble pops next to him",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "comer",
+     "at": 59,
+     "sfx": "tick",
+     "t": 29.642
+    }
+   ],
+   "transition": "cut",
+   "t0": 27.038,
+   "t1": 30.815
+  },
+  {
+   "id": "final",
+   "from": 60,
+   "type": "closing",
+   "label": "CIENCIA EN LA COCINA",
+   "title": "Un buen pan nunca se desperdicia",
+   "highlight": "desperdicia",
+   "visual": "golden hour: close on Dona Rosa saying Claro, then pull back to a wide group shot of all five characters with burst, stars and sparkles",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "triumphant",
+   "keys": [
+    {
+     "id": "claro",
+     "at": 60,
+     "sfx": "pop",
+     "t": 31.065
+    },
+    {
+     "id": "desperdicia",
+     "at": 66,
+     "sfx": "shimmer",
+     "t": 33.965
+    }
+   ],
+   "transition": "cut",
+   "t0": 30.815,
+   "t1": 36.439
+  }
+ ],
+ "duration": 36.439
+}

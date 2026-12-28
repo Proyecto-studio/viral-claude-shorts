@@ -1,0 +1,74 @@
+name: Render video (nube)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Carpeta del video (dentro de videos/)"
+        required: true
+        default: "pan-duro"
+        type: string
+      tag:
+        description: "Etiqueta de la Release (debe ser unica para cada version)"
+        required: true
+        default: "pan-duro-v1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependencias del proyecto
+        run: npm ci
+
+      - name: Instalar dependencias del estilo 2.5D
+        run: npm ci
+        working-directory: styles/2.5d_cartoon
+
+      - name: Preparar Chrome para renderizar
+        run: npx hyperframes browser ensure
+        working-directory: styles/2.5d_cartoon
+
+      - name: Renderizar video
+        run: node core/render.ts "videos/${{ inputs.video }}"
+
+      - name: Comprobar resultado
+        run: |
+          ls -lh "videos/${{ inputs.video }}/final.mp4" "videos/${{ inputs.video }}/report.md" \
+            "videos/${{ inputs.video }}/review/sheet.jpg" "videos/${{ inputs.video }}/storyboard.png"
+          cat "videos/${{ inputs.video }}/report.md"
+
+      - name: Subir video como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-final
+          path: |
+            videos/${{ inputs.video }}/final.mp4
+            videos/${{ inputs.video }}/report.md
+            videos/${{ inputs.video }}/review/sheet.jpg
+            videos/${{ inputs.video }}/storyboard.png
+
+      - name: Publicar en Releases
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: "${{ inputs.video }} (${{ inputs.tag }})"
+          body: "Video renderizado automaticamente en GitHub Actions. Descarga `final.mp4` para publicarlo."
+          files: |
+            videos/${{ inputs.video }}/final.mp4
+            videos/${{ inputs.video }}/report.md
+            videos/${{ inputs.video }}/storyboard.png

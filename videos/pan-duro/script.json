@@ -1,0 +1,25 @@
+{
+  "language": "es",
+  "lead": 0.6,
+  "tail": 1.5,
+  "lines": [
+    { "id": "l1", "speaker": "Lucas", "voice": "es-MX-JorgeNeural", "rate": "-12%", "pitch": "-1Hz", "pause": 0.85,
+      "text": "Doña Rosa, ¿por qué el pan de ayer quedó duro?" },
+    { "id": "l2", "speaker": "Doña Rosa", "voice": "es-ES-ElviraNeural", "rate": "-14%", "pitch": "-2Hz", "pause": 0.85,
+      "text": "Porque el almidón atrapa agua en el horno… y, al enfriarse, la suelta." },
+    { "id": "l3", "speaker": "Valentina", "voice": "es-CO-SalomeNeural", "rate": "-12%", "pitch": "+1Hz", "pause": 0.95,
+      "text": "¿Y el frío de la nevera?" },
+    { "id": "l4", "speaker": "Doña Rosa", "voice": "es-ES-ElviraNeural", "rate": "-14%", "pitch": "-2Hz", "pause": 0.85,
+      "text": "Lo endurece más rápido. Mejor fresco, o al congelador." },
+    { "id": "l5", "speaker": "Tomás", "voice": "es-AR-TomasNeural", "rate": "-12%", "pitch": "-1Hz", "pause": 1.0,
+      "text": "¿Y si lo tostamos?" },
+    { "id": "l6", "speaker": "Doña Rosa", "voice": "es-ES-ElviraNeural", "rate": "-14%", "pitch": "-2Hz", "pause": 0.85,
+      "text": "El calor lo ablanda." },
+    { "id": "l7", "speaker": "Doña Rosa", "voice": "es-ES-ElviraNeural", "rate": "-14%", "pitch": "-2Hz", "pause": 0.85,
+      "text": "El pan duro no está dañado: solo se secó." },
+    { "id": "l8", "speaker": "Don Julián", "voice": "es-PE-AlexNeural", "rate": "-14%", "pitch": "-4Hz", "pause": 0.85,
+      "text": "Entonces, ¿todavía se puede comer?" },
+    { "id": "l9", "speaker": "Doña Rosa", "voice": "es-ES-ElviraNeural", "rate": "-14%", "pitch": "-2Hz", "pause": 0.0,
+      "text": "Claro. Un buen pan nunca se desperdicia." }
+  ]
+}
