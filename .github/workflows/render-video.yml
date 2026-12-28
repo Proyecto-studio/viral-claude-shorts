@@ -1,5 +1,11 @@
 name: Render video (nube)
 
+# Renderiza el video en la nube, en paralelo: una escena (o grupo de fotogramas) por cada runner.
+# 1) plan:    cuenta los fotogramas y los reparte en trozos que empiezan y terminan en un corte de escena.
+# 2) render:  cada runner dibuja SOLO su trozo (9 runners a la vez = mucho mas rapido que uno solo).
+# 3) finish:  une los trozos, agrega la voz y la musica, revisa el resultado, lo sube como artefacto
+#             y lo publica en Releases (de ahi lo recoge el envio a Telegram).
+
 on:
   workflow_dispatch:
     inputs:
@@ -18,9 +24,36 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+      count: ${{ steps.plan.outputs.count }}
+      frames: ${{ steps.plan.outputs.frames }}
+      fps: ${{ steps.plan.outputs.fps }}
+      style: ${{ steps.plan.outputs.style }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Repartir el video en trozos
+        id: plan
+        run: node .github/scripts/chunk-plan.mjs "videos/${{ inputs.video }}" | tee -a "$GITHUB_OUTPUT"
+
   render:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
     steps:
       - name: Clonar repositorio
         uses: actions/checkout@v4
@@ -34,28 +67,120 @@ jobs:
       - name: Instalar dependencias del proyecto
         run: npm ci
 
-      - name: Instalar dependencias del estilo 2.5D
+      - name: Instalar dependencias del estilo
         run: npm ci
-        working-directory: styles/2.5d_cartoon
+        working-directory: styles/${{ needs.plan.outputs.style }}
 
-      - name: Instalar ffmpeg (para codificar el video)
+      - name: Instalar ffmpeg (si falta)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
           ffmpeg -version | head -n 1
 
       - name: Preparar Chrome para renderizar
         run: npx hyperframes browser ensure
-        working-directory: styles/2.5d_cartoon
+        working-directory: styles/${{ needs.plan.outputs.style }}
 
-      - name: Renderizar video
-        run: node core/render.ts "videos/${{ inputs.video }}"
+      - name: Preparar el trozo ${{ matrix.chunk.i }} (${{ matrix.chunk.scene }})
+        id: build
+        run: node .github/scripts/chunk-build.ts "videos/${{ inputs.video }}" "${{ matrix.chunk.i }}" "${{ matrix.chunk.f0 }}" "${{ matrix.chunk.f1 }}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Renderizar trozo ${{ matrix.chunk.i }} (${{ matrix.chunk.scene }})
+        working-directory: styles/${{ needs.plan.outputs.style }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/chunks"
+          ./node_modules/.bin/hyperframes render project \
+            --output "$GITHUB_WORKSPACE/chunks/chunk-${{ matrix.chunk.i }}.mp4" \
+            --fps "${{ steps.build.outputs.fps }}" \
+            --quality high
+
+      - name: Comprobar el trozo
+        run: |
+          F="chunks/chunk-${{ matrix.chunk.i }}.mp4"
+          ls -lh "$F"
+          N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$F")
+          echo "fotogramas: $N (esperados ${{ steps.build.outputs.frames }})"
+          test "$N" = "${{ steps.build.outputs.frames }}"
+
+      - name: Subir trozo ${{ matrix.chunk.i }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.i }}
+          path: chunks/chunk-${{ matrix.chunk.i }}.mp4
+          retention-days: 1
+
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependencias del proyecto
+        run: npm ci
+
+      - name: Instalar dependencias del estilo
+        run: npm ci
+        working-directory: styles/${{ needs.plan.outputs.style }}
+
+      - name: Instalar ffmpeg (si falta)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Preparar Chrome para renderizar
+        run: npx hyperframes browser ensure
+        working-directory: styles/${{ needs.plan.outputs.style }}
+
+      - name: Descargar los trozos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Unir los trozos
+        run: |
+          set -euo pipefail
+          V="videos/${{ inputs.video }}"
+          mkdir -p "$V/render"
+          : > chunks/list.txt
+          for ((i = 0; i < ${{ needs.plan.outputs.count }}; i++)); do
+            test -f "chunks/chunk-$i.mp4"
+            echo "file 'chunk-$i.mp4'" >> chunks/list.txt
+          done
+          cat chunks/list.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i chunks/list.txt -c copy -movflags +faststart "$V/render/silent.mp4"
+          ls -lh "$V/render/silent.mp4"
+          N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$V/render/silent.mp4")
+          echo "fotogramas unidos: $N (esperados ${{ needs.plan.outputs.frames }})"
+          test "$N" = "${{ needs.plan.outputs.frames }}"
+
+      - name: Musica, voz y revision
+        run: |
+          set -euo pipefail
+          V="videos/${{ inputs.video }}"
+          node core/music.ts "$V"
+          node core/mix.ts "$V" "$V/render/silent.mp4" --music -16
+          node core/review.ts "$V"
 
       - name: Comprobar resultado
         run: |
-          ls -lh "videos/${{ inputs.video }}/final.mp4" "videos/${{ inputs.video }}/report.md" \
-            "videos/${{ inputs.video }}/review/sheet.jpg" "videos/${{ inputs.video }}/storyboard.png"
-          cat "videos/${{ inputs.video }}/report.md"
+          V="videos/${{ inputs.video }}"
+          ls -lh "$V/final.mp4" "$V/report.md" "$V/review/sheet.jpg" "$V/storyboard.png"
+          cat "$V/report.md"
 
       - name: Subir video como artefacto
         uses: actions/upload-artifact@v4
