@@ -38,6 +38,12 @@ jobs:
         run: npm ci
         working-directory: styles/2.5d_cartoon
 
+      - name: Instalar ffmpeg (para codificar el video)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
       - name: Preparar Chrome para renderizar
         run: npx hyperframes browser ensure
         working-directory: styles/2.5d_cartoon
