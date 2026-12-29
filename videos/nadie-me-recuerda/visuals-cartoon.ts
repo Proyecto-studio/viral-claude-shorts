@@ -151,23 +151,24 @@ CT.shots([
     nmSpark(st, [0.02, 1.9, -1.68], 0.22, nmvPop(t, kFoto - 0.05, 0.4) * (0.55 + 0.35 * nmSin(t, 0.7)));
     if (t > kBus) st.effect("stars", [0.02, 1.86, -1.7], 0.55, nmClamp((t - kBus) / 0.6));
   } },
-  // 12. esa_soy_yo: she points and laughs; the camera flies to the photo and a spark pops on each person (Mama, Lucas, Tomas, her)
+  // 12. esa_soy_yo: hard cut to a giant close-up of the photo, then the camera pulls back to reveal Don Julian and Valentina (waving) while a spark pops on each person (Mama, Lucas, Tomas, her)
   { id: "esa_soy_yo", fn(t: number, u: number, s: Scene) {
     const st = NM.st!;
     const kEsa = nmvK(s, "esa"), kMam = nmvK(s, "mama"), kTom = nmvK(s, "tomas"), kLuc = kMam + 0.86;
     st.light("golden", { view: [0.05, -1], az: 12, el: 12 });
-    const a = nmEase(nmClamp((t - (s.t0 + 1.5)) / 3.0));
-    nmLook(st, { pos: [0.86, 1.46, 2.75], tgt: [-0.02, 1.35, -2.2], fov: 41.5, roll: 0 }, { pos: [0.02, 1.47, 0.05], tgt: [0.02, 1.44, -1.72], fov: 40, roll: 0 }, a);
+    const a = nmEase(nmClamp((t - (s.t0 + 0.6)) / 3.8));
+    nmLook(st, { pos: [0.0, 1.47, 0.08], tgt: [0.02, 1.44, -1.72], fov: 40, roll: 0.6 }, { pos: [0.7, 1.5, 2.6], tgt: [0.02, 1.36, -2.1], fov: 41.5, roll: 0 }, a);
     st.dof(4 + 4 * a, [0.02, 1.44, -1.72]);
     st.person({ id: 6, who: nmJulian, at: [-0.72, 0.03, -2.55], front: { mode: "stand", expr: "tender", look: 0.32, headTilt: 3, tilt: 0.6 * nmSin(t, 0.3) } });
     st.person({ id: 5, who: nmValentina, at: [0.64, 0.03, -2.45], front: { mode: "stand", expr: "wonder", facing: -1, look: -0.3, headTilt: 4, tilt: 1.1 * nmSin(t, 0.6), wave: 0.42 + 0.18 * nmSin(t, 1.4), talk: nmTalk(t, "l12") } });
     const pulse = 1 + 0.02 * nmSin(t, 0.45);
     nmPhoto(st, 0, [0.02, 1.46, -1.72], 0.5 * pulse, -0.05 + 0.03 * nmSin(t, 0.32));
     if (t > kEsa - 0.05) st.effect("stars", [0.02, 2.02, -1.8], 0.85, nmClamp((t - kEsa + 0.05) / 0.55));
-    nmSpark(st, [0.02, 1.518, -1.66], 0.18, nmvPop(t, kEsa, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7)));
-    nmSpark(st, [-0.105, 1.524, -1.66], 0.18, nmvPop(t, kMam, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 1)));
-    nmSpark(st, [-0.0425, 1.452, -1.66], 0.18, nmvPop(t, kLuc, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 2)));
-    nmSpark(st, [0.147, 1.521, -1.66], 0.18, nmvPop(t, kTom, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 3)));
+    const spp = 0.18 * (1 - 0.38 * a);
+    nmSpark(st, [0.02, 1.518, -1.66], spp, nmvPop(t, kEsa, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7)));
+    nmSpark(st, [-0.105, 1.524, -1.66], spp, nmvPop(t, kMam, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 1)));
+    nmSpark(st, [-0.0425, 1.452, -1.66], spp, nmvPop(t, kLuc, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 2)));
+    nmSpark(st, [0.147, 1.521, -1.66], spp, nmvPop(t, kTom, 0.38) * (0.62 + 0.3 * nmSin(t, 0.7, 3)));
   } },
   // 13. veinte_anos: Don Julian, grave, beside the photo; when he says "veinte" the red stamp HACE 20 ANOS slams onto it
   { id: "veinte_anos", fn(t: number, u: number, s: Scene) {
