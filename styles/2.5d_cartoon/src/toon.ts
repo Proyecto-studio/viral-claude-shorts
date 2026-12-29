@@ -227,9 +227,12 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick"
+  // dramatic expressions (full eyebrows + eyes + mouth) for the mystery series
+  | "angry" | "furious" | "sad" | "cry" | "scared" | "worried" | "suspicious" | "tender" | "wonder" | "determined";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
-type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
+type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick"
+  | "grit" | "quiver" | "pout" | "wail";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
   neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
@@ -246,6 +249,17 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  // brows: inner (+) pushed down toward the nose and outer (-) pulled up = angry V; the reverse = sad / worried
+  angry: { eye: ["lid", "lid"], brow: [8, -7], mouth: "frown" },
+  furious: { eye: ["slit", "slit"], brow: [10, -8], mouth: "grit" },
+  sad: { eye: ["lid", "lid"], brow: [-8, 5], mouth: "frown" },
+  cry: { eye: ["squeeze", "squeeze"], brow: [-9, 6], mouth: "wail" },
+  scared: { eye: ["shock", "shock"], brow: [-8, 5], mouth: "quiver" },
+  worried: { eye: ["small", "small"], brow: [-6, 3], mouth: "quiver" },
+  suspicious: { eye: ["slit", "lid"], brow: [4, -5], mouth: "pout" },
+  tender: { eye: ["lid", "lid"], brow: [-4, 2], mouth: "smile" },
+  wonder: { eye: ["dot", "dot"], brow: [-6, -4], mouth: "o" },
+  determined: { eye: ["lid", "lid"], brow: [5, -4], mouth: "dash" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -300,13 +314,63 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
       for (const j of [-1, 0, 1]) p.stroke([[mx + j * 6 * u * k, my - 4 * u], [mx + j * 6 * u * k, my + 4 * u]], 1.5 * u);
       break;
     case "lick": p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw); p.ell(mx + 6 * u * k, my + 3 * u, 3.6 * u, 4.6 * u, TONGUE, 2.4 * u); break;
+    // clenched teeth, corners pulled down (furious)
+    case "grit": {
+      const w = 11 * u * k, h = 4 * u;
+      p.poly([[mx - w, my - h], [mx + w, my - h], [mx + w * 0.86, my + h], [mx - w * 0.86, my + h]], WHITE, 3.2 * u);
+      for (const j of [-0.5, 0, 0.5]) p.stroke([[mx + j * w * 1.15, my - h], [mx + j * w * 1.08, my + h]], 1.5 * u);
+      p.stroke([[mx - w, my - h], [mx - w * 1.16, my - 0.2 * u]], 3.4 * u);
+      p.stroke([[mx + w, my - h], [mx + w * 1.16, my - 0.2 * u]], 3.4 * u);
+      break;
+    }
+    // small trembling wave with the corners down (scared / worried)
+    case "quiver": {
+      const s: P2[] = [];
+      for (let i = 0; i <= 16; i++) { const a = rad(200 + (140 * i) / 16); s.push([mx + 7 * u * k * Math.cos(a), my + 3.4 * u + 3.2 * u * Math.sin(a) + 0.55 * u * Math.sin(i * 2.1)]); }
+      p.stroke(s, 3.2 * u);
+      break;
+    }
+    // tiny sideways frown (suspicious)
+    case "pout": p.arc(mx + 2 * u, my + 2.4 * u, 5.2 * u * k, 2.8 * u, 205, 335, 3.6 * u); break;
+    // wailing open mouth: flat top, round bottom, tongue
+    case "wail": {
+      const rx = 8.5 * u * k, ry = 6.2 * u * k, cy = my - 1.6 * u;
+      p.ell(mx, cy, rx, ry, MOUTH, 3.2 * u, 0, 180);
+      p.ell(mx + 0.6 * u, cy + ry * 0.58, rx * 0.42, ry * 0.22, TONGUE, 0);
+      p.stroke([[mx - rx, cy], [mx - rx * 0.35, cy - 0.9 * u], [mx + rx * 0.35, cy - 0.9 * u], [mx + rx, cy]], 3.2 * u);
+      break;
+    }
+  }
+};
+
+/** moving mouth while a character talks: `a` 0..1 (open amount) shapes an open mouth that fits the expression */
+const talkMouth = (p: Pen, mx: number, my: number, u: number, k: number, expr: Expr, a: number) => {
+  const t = clamp(a, 0, 1), mw = 3.2 * u;
+  if (expr === "angry" || expr === "furious") { // wide shout with upper teeth and tongue
+    const rx = (8.6 + 4.2 * t) * u * k, ry = (4.6 + 5.4 * t) * u * k, cy = my + 0.4 * u;
+    p.ell(mx, cy, rx, ry, MOUTH, mw);
+    p.clip(ellPts(mx, cy, rx, ry), () => p.poly([[mx - rx - 2 * u, cy - ry - 2 * u], [mx + rx + 2 * u, cy - ry - 2 * u], [mx + rx + 2 * u, cy - ry + (t > 0.55 ? 0.44 : 0.32) * ry], [mx - rx - 2 * u, cy - ry + (t > 0.55 ? 0.44 : 0.32) * ry]], WHITE, 0));
+    if (t > 0.6) p.ell(mx, cy + ry * 0.58, rx * 0.44, ry * 0.24, TONGUE, 0);
+    p.ell(mx, cy, rx, ry, null, mw);
+  } else if (expr === "sad" || expr === "cry" || expr === "worried") { // wailing: corners down, bottom lip trembling
+    const rx = (5.6 + 3.6 * t) * u * k, ry = (2.2 + 4.8 * t) * u * k, cy = my - 1.6 * u;
+    p.ell(mx, cy, rx, ry, MOUTH, mw, 0, 180);
+    if (t > 0.68) p.ell(mx + 0.5 * u, cy + ry * 0.6, rx * 0.4, ry * 0.2, TONGUE, 0);
+    p.stroke([[mx - rx, cy], [mx - rx * 0.4, cy - 0.85 * u], [mx + rx * 0.4, cy - 0.85 * u], [mx + rx, cy]], mw);
+  } else if (expr === "scared" || expr === "suspicious") { // small round gasp
+    const rx = (3.4 + 2.2 * t) * u * k, ry = (4.2 + 2.8 * t) * u * k;
+    p.ell(mx, my + 0.8 * u, rx, ry, MOUTH, 2.8 * u);
+  } else { // neutral talk: friendly open "D" mouth that widens with the syllable
+    const rx = (5.8 + 4.2 * t) * u * k, ry = (3.0 + 5.2 * t) * u * k;
+    dmouth(p, mx, my - 1.6 * u, rx, ry, u, t > 0.62);
   }
 };
 
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
- *  down, everything slid toward the facing side. No blush, no catchlights. */
+ *  down, everything slid toward the facing side. No blush, no catchlights. `talk` (0..1) swaps the closed mouth for a
+ *  moving open mouth of the same emotion. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, talk = 0) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
@@ -318,14 +382,19 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  if (talk > 0.08) talkMouth(p, mx, my, u, 1, expr, talk); else mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
-  if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+  // tears for the sad / crying faces, a sweat drop for fear
+  if (expr === "sad" || expr === "cry") {
+    const tx = cx + (facing || 1) * 27 * u, ty = cy + 16 * u + (expr === "cry" ? 2 * u : 0);
+    p.poly([[tx, ty - 6 * u], [tx + 4.6 * u, ty + 2 * u], [tx + 3.4 * u, ty + 6 * u], [tx, ty + 8 * u], [tx - 3.4 * u, ty + 6 * u], [tx - 4.6 * u, ty + 2 * u]], "#8fd3ff", 2.2 * u);
+    if (expr === "cry") p.ell(tx - 1.2 * u, ty + 3.2 * u, 1.2 * u, 1.8 * u, "#e6f7ff", 0);
+  }
+  if (expr === "nervous" || expr === "scared") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
-
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, talk = 0) => {
   const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
@@ -333,9 +402,13 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
   else taper(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - u + dO * u], 5 * u, 2.5 * u);
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
-  mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
+  if (talk > 0.08) talkMouth(p, hx + 33 * u, hy + 21 * u, u, 0.62, expr, talk); else mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
   if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + (stout ? 11.5 : 16) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
-  if (expr === "nervous") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+  if (expr === "nervous" || expr === "scared") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+  if (expr === "sad" || expr === "cry") {
+    const tx = hx + 15 * u, ty = hy + 17 * u;
+    p.poly([[tx, ty - 6 * u], [tx + 4.4 * u, ty + 2 * u], [tx + 3.2 * u, ty + 6 * u], [tx, ty + 8 * u], [tx - 3.2 * u, ty + 6 * u], [tx - 4.4 * u, ty + 2 * u]], "#8fd3ff", 2.2 * u);
+  }
 };
 
 // ---------------- hats ----------------
@@ -436,6 +509,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** talking mouth 0 (closed) .. 1 (wide open): pass 0.45 / 0.8 / 1 in rhythm with the line */
+  talk?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -447,7 +522,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    talk = 0, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -611,12 +686,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", talk);
   p.rot = null;
 };
 
 export type SideOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  /** talking mouth 0 (closed) .. 1 (wide open) */
+  talk?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -636,7 +713,7 @@ const SWING_HIP = 733;
 /** side view facing screen-right; march footfalls land at phase 0 (near foot) and 0.5 (far foot), like the front view.
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
-  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
+  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, talk = 0, light = DEF_LIGHT, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
@@ -734,7 +811,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", talk);
   p.rot = null;
 };
 

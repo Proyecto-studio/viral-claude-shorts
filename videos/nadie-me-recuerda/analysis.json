@@ -1,0 +1,514 @@
+{
+ "duration": 73.173,
+ "phrases": [
+  {
+   "n": 1,
+   "t0": 0.707,
+   "t1": 1.232,
+   "from": 0,
+   "to": 0,
+   "text": "Mamá",
+   "question": false
+  },
+  {
+   "n": 2,
+   "t0": 1.516,
+   "t1": 2.099,
+   "from": 1,
+   "to": 2,
+   "text": "soy yo",
+   "question": false
+  },
+  {
+   "n": 3,
+   "t0": 2.468,
+   "t1": 3.193,
+   "from": 3,
+   "to": 3,
+   "text": "Valentina",
+   "question": false
+  },
+  {
+   "n": 4,
+   "t0": 4.283,
+   "t1": 4.934,
+   "from": 4,
+   "to": 4,
+   "text": "Valentina",
+   "question": false
+  },
+  {
+   "n": 5,
+   "t0": 6.014,
+   "t1": 6.639,
+   "from": 5,
+   "to": 6,
+   "text": "Quién eres",
+   "question": false
+  },
+  {
+   "n": 6,
+   "t0": 7.756,
+   "t1": 9.193,
+   "from": 7,
+   "to": 11,
+   "text": "Yo no tengo ninguna hija",
+   "question": false
+  },
+  {
+   "n": 7,
+   "t0": 10.436,
+   "t1": 11.147,
+   "from": 12,
+   "to": 12,
+   "text": "Lucas",
+   "question": false
+  },
+  {
+   "n": 8,
+   "t0": 11.459,
+   "t1": 12.127,
+   "from": 13,
+   "to": 13,
+   "text": "hermanito",
+   "question": false
+  },
+  {
+   "n": 9,
+   "t0": 12.496,
+   "t1": 14.286,
+   "from": 14,
+   "to": 19,
+   "text": "dime que tú sí me reconoces",
+   "question": false
+  },
+  {
+   "n": 10,
+   "t0": 15.301,
+   "t1": 15.845,
+   "from": 20,
+   "to": 20,
+   "text": "Mamá",
+   "question": false
+  },
+  {
+   "n": 11,
+   "t0": 16.8,
+   "t1": 18.39,
+   "from": 21,
+   "to": 25,
+   "text": "Quién es esta señora rara",
+   "question": false
+  },
+  {
+   "n": 12,
+   "t0": 19.527,
+   "t1": 20.074,
+   "from": 26,
+   "to": 26,
+   "text": "Tomás",
+   "question": false
+  },
+  {
+   "n": 13,
+   "t0": 21.039,
+   "t1": 21.938,
+   "from": 27,
+   "to": 28,
+   "text": "Soy Valentina",
+   "question": false
+  },
+  {
+   "n": 14,
+   "t0": 22.237,
+   "t1": 24.008,
+   "from": 29,
+   "to": 33,
+   "text": "tu mejor amiga desde chiquitos",
+   "question": false
+  },
+  {
+   "n": 15,
+   "t0": 25.028,
+   "t1": 25.696,
+   "from": 34,
+   "to": 34,
+   "text": "Valentina",
+   "question": false
+  },
+  {
+   "n": 16,
+   "t0": 26.757,
+   "t1": 28.945,
+   "from": 35,
+   "to": 41,
+   "text": "Lo siento yo no sé quién eres",
+   "question": false
+  },
+  {
+   "n": 17,
+   "t0": 30.188,
+   "t1": 34.679,
+   "from": 42,
+   "to": 53,
+   "text": "Mi celular no tiene fotos mías ni mi nombre en los contactos",
+   "question": false
+  },
+  {
+   "n": 18,
+   "t0": 35.669,
+   "t1": 37.006,
+   "from": 54,
+   "to": 57,
+   "text": "Si nadie me recuerda",
+   "question": false
+  },
+  {
+   "n": 19,
+   "t0": 37.456,
+   "t1": 38.648,
+   "from": 58,
+   "to": 60,
+   "text": "entonces yo existo",
+   "question": false
+  },
+  {
+   "n": 20,
+   "t0": 40.109,
+   "t1": 41.373,
+   "from": 61,
+   "to": 64,
+   "text": "Yo sí te recuerdo",
+   "question": false
+  },
+  {
+   "n": 21,
+   "t0": 41.721,
+   "t1": 42.558,
+   "from": 65,
+   "to": 65,
+   "text": "Valentina",
+   "question": false
+  },
+  {
+   "n": 22,
+   "t0": 43.445,
+   "t1": 44.817,
+   "from": 66,
+   "to": 68,
+   "text": "Usted me conoce",
+   "question": false
+  },
+  {
+   "n": 23,
+   "t0": 45.88,
+   "t1": 49.071,
+   "from": 69,
+   "to": 79,
+   "text": "Hace un año que busco a la chica de esta foto",
+   "question": false
+  },
+  {
+   "n": 24,
+   "t0": 50.133,
+   "t1": 50.829,
+   "from": 80,
+   "to": 82,
+   "text": "Esa soy yo",
+   "question": false
+  },
+  {
+   "n": 25,
+   "t0": 51.944,
+   "t1": 52.739,
+   "from": 83,
+   "to": 85,
+   "text": "Con mi mamá",
+   "question": false
+  },
+  {
+   "n": 26,
+   "t0": 53.038,
+   "t1": 54.373,
+   "from": 86,
+   "to": 89,
+   "text": "mi hermano y Tomás",
+   "question": false
+  },
+  {
+   "n": 27,
+   "t0": 55.462,
+   "t1": 58.069,
+   "from": 90,
+   "to": 96,
+   "text": "Esa foto es de hace veinte años",
+   "question": false
+  },
+  {
+   "n": 28,
+   "t0": 59.404,
+   "t1": 60.298,
+   "from": 97,
+   "to": 98,
+   "text": "Veinte años",
+   "question": false
+  },
+  {
+   "n": 29,
+   "t0": 61.331,
+   "t1": 62.24,
+   "from": 99,
+   "to": 99,
+   "text": "Entonces",
+   "question": false
+  },
+  {
+   "n": 30,
+   "t0": 62.624,
+   "t1": 63.164,
+   "from": 100,
+   "to": 101,
+   "text": "quién soy",
+   "question": false
+  },
+  {
+   "n": 31,
+   "t0": 64.716,
+   "t1": 66.091,
+   "from": 102,
+   "to": 104,
+   "text": "Te llamas Valentina",
+   "question": false
+  },
+  {
+   "n": 32,
+   "t0": 66.414,
+   "t1": 67.724,
+   "from": 105,
+   "to": 108,
+   "text": "igual que mi hija",
+   "question": false
+  },
+  {
+   "n": 33,
+   "t0": 68.855,
+   "t1": 71.556,
+   "from": 109,
+   "to": 114,
+   "text": "La que desapareció hace veinte años",
+   "question": false
+  }
+ ],
+ "pauses": [
+  {
+   "t0": 1.232,
+   "t1": 1.516,
+   "dur": 0.284,
+   "after": 0
+  },
+  {
+   "t0": 2.099,
+   "t1": 2.468,
+   "dur": 0.369,
+   "after": 2
+  },
+  {
+   "t0": 3.193,
+   "t1": 4.283,
+   "dur": 1.09,
+   "after": 3
+  },
+  {
+   "t0": 4.934,
+   "t1": 6.014,
+   "dur": 1.08,
+   "after": 4
+  },
+  {
+   "t0": 6.639,
+   "t1": 7.756,
+   "dur": 1.117,
+   "after": 6
+  },
+  {
+   "t0": 9.193,
+   "t1": 10.436,
+   "dur": 1.243,
+   "after": 11
+  },
+  {
+   "t0": 11.147,
+   "t1": 11.459,
+   "dur": 0.312,
+   "after": 12
+  },
+  {
+   "t0": 12.127,
+   "t1": 12.496,
+   "dur": 0.369,
+   "after": 13
+  },
+  {
+   "t0": 14.286,
+   "t1": 15.301,
+   "dur": 1.015,
+   "after": 19
+  },
+  {
+   "t0": 15.845,
+   "t1": 16.8,
+   "dur": 0.955,
+   "after": 20
+  },
+  {
+   "t0": 18.39,
+   "t1": 19.527,
+   "dur": 1.137,
+   "after": 25
+  },
+  {
+   "t0": 20.074,
+   "t1": 21.039,
+   "dur": 0.965,
+   "after": 26
+  },
+  {
+   "t0": 21.938,
+   "t1": 22.237,
+   "dur": 0.299,
+   "after": 28
+  },
+  {
+   "t0": 24.008,
+   "t1": 25.028,
+   "dur": 1.02,
+   "after": 33
+  },
+  {
+   "t0": 25.696,
+   "t1": 26.757,
+   "dur": 1.061,
+   "after": 34
+  },
+  {
+   "t0": 28.945,
+   "t1": 30.188,
+   "dur": 1.243,
+   "after": 41
+  },
+  {
+   "t0": 34.679,
+   "t1": 35.669,
+   "dur": 0.99,
+   "after": 53
+  },
+  {
+   "t0": 37.006,
+   "t1": 37.456,
+   "dur": 0.45,
+   "after": 57
+  },
+  {
+   "t0": 38.648,
+   "t1": 40.109,
+   "dur": 1.461,
+   "after": 60
+  },
+  {
+   "t0": 41.373,
+   "t1": 41.721,
+   "dur": 0.348,
+   "after": 64
+  },
+  {
+   "t0": 42.558,
+   "t1": 43.445,
+   "dur": 0.887,
+   "after": 65
+  },
+  {
+   "t0": 44.817,
+   "t1": 45.88,
+   "dur": 1.063,
+   "after": 68
+  },
+  {
+   "t0": 49.071,
+   "t1": 50.133,
+   "dur": 1.062,
+   "after": 79
+  },
+  {
+   "t0": 50.829,
+   "t1": 51.944,
+   "dur": 1.115,
+   "after": 82
+  },
+  {
+   "t0": 52.739,
+   "t1": 53.038,
+   "dur": 0.299,
+   "after": 85
+  },
+  {
+   "t0": 54.373,
+   "t1": 55.462,
+   "dur": 1.089,
+   "after": 89
+  },
+  {
+   "t0": 58.069,
+   "t1": 59.404,
+   "dur": 1.335,
+   "after": 96
+  },
+  {
+   "t0": 60.298,
+   "t1": 61.331,
+   "dur": 1.033,
+   "after": 98
+  },
+  {
+   "t0": 62.24,
+   "t1": 62.624,
+   "dur": 0.384,
+   "after": 99
+  },
+  {
+   "t0": 63.164,
+   "t1": 64.716,
+   "dur": 1.552,
+   "after": 101
+  },
+  {
+   "t0": 66.091,
+   "t1": 66.414,
+   "dur": 0.323,
+   "after": 104
+  },
+  {
+   "t0": 67.724,
+   "t1": 68.855,
+   "dur": 1.131,
+   "after": 108
+  }
+ ],
+ "numbers": [
+  {
+   "i": 95,
+   "w": "veinte",
+   "t0": 56.994
+  },
+  {
+   "i": 97,
+   "w": "Veinte",
+   "t0": 59.404
+  },
+  {
+   "i": 113,
+   "w": "veinte",
+   "t0": 70.456
+  }
+ ],
+ "words": 115
+}

@@ -1,0 +1,503 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Mini-serie, episodio 1: Valentina despierta y nadie la recuerda. Misterio y suspenso con final abierto para la parte 2. Caras expresivas con boca que se mueve al hablar, pasos cortos al caminar, luz dorada para la llegada de Don Julian y oscura/fria para el giro final.",
+ "scenes": [
+  {
+   "id": "despierta",
+   "type": "question",
+   "label": "MISTERIO",
+   "title": "¿Nadie me recuerda?",
+   "highlight": "recuerda",
+   "visual": "Valentina despierta en su cama, cuarto calido con ventana; se incorpora y habla con cara de susto y duda; destello en el marco de fotos",
+   "ambience": [
+    "room"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "mama",
+     "from": 4,
+     "at": 0,
+     "sfx": "tick",
+     "t": 0.707
+    },
+    {
+     "id": "valentina",
+     "at": 3,
+     "sfx": "shimmer",
+     "t": 2.468
+    }
+   ],
+   "transition": "cut",
+   "t0": 0,
+   "t1": 4.033
+  },
+  {
+   "id": "mama",
+   "from": 4,
+   "type": "question",
+   "label": "EN CASA",
+   "title": "¿Quién eres?",
+   "highlight": "Quién",
+   "visual": "Cocina: Mama furiosa con marca de enojo, gritando y moviendo la boca; Lucas asustado a su lado; camera push-in",
+   "ambience": [
+    "room"
+   ],
+   "mood": "tense",
+   "keys": [
+    {
+     "id": "quien",
+     "at": 5,
+     "sfx": "hit",
+     "t": 6.014
+    },
+    {
+     "id": "hija",
+     "at": 11,
+     "sfx": "impact",
+     "t": 8.887
+    }
+   ],
+   "transition": "cut",
+   "t0": 4.033,
+   "t1": 10.186
+  },
+  {
+   "id": "hermanito",
+   "from": 12,
+   "type": "question",
+   "label": "HERMANITO",
+   "title": "¿Tú sí me reconoces?",
+   "highlight": "reconoces",
+   "visual": "Valentina con ojos tristes y lagrimas suplica a Lucas; Lucas nervioso se esconde detras de Mama; primer plano",
+   "ambience": [
+    "room"
+   ],
+   "mood": "sad",
+   "keys": [
+    {
+     "id": "lucas",
+     "at": 12,
+     "sfx": "tick",
+     "t": 10.436
+    },
+    {
+     "id": "reconoces",
+     "at": 19,
+     "sfx": "shimmer",
+     "t": 13.391
+    }
+   ],
+   "transition": "cut",
+   "t0": 10.186,
+   "t1": 15.051
+  },
+  {
+   "id": "senora_rara",
+   "from": 20,
+   "type": "question",
+   "label": "LUCAS",
+   "title": "¡Una señora rara!",
+   "highlight": "rara",
+   "visual": "Lucas asustado grita y senala a Valentina; Mama lo protege con el brazo; signo de exclamacion y marca de enfasis",
+   "ambience": [
+    "room"
+   ],
+   "mood": "tense",
+   "keys": [
+    {
+     "id": "mama",
+     "from": 4,
+     "at": 20,
+     "sfx": "thump",
+     "t": 15.301
+    },
+    {
+     "id": "rara",
+     "at": 25,
+     "sfx": "pop",
+     "t": 17.969
+    }
+   ],
+   "transition": "cut",
+   "t0": 15.051,
+   "t1": 19.277
+  },
+  {
+   "id": "tomas",
+   "from": 26,
+   "type": "process",
+   "label": "EN LA PLAZA",
+   "title": "¡Tomás! Soy Valentina",
+   "highlight": "Valentina",
+   "visual": "Plaza soleada: Valentina entra caminando con pasos cortos y rapidos, sonriente, y saluda a Tomas; destello junto a ella",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "energetic",
+   "keys": [
+    {
+     "id": "tomas",
+     "from": 26,
+     "at": 26,
+     "sfx": "tick",
+     "t": 19.527
+    },
+    {
+     "id": "valentina",
+     "at": 28,
+     "sfx": "pop",
+     "t": 21.261
+    }
+   ],
+   "transition": "cut",
+   "t0": 19.277,
+   "t1": 24.778
+  },
+  {
+   "id": "lo_siento",
+   "from": 34,
+   "type": "question",
+   "label": "TOMÁS",
+   "title": "¿Valentina?… Lo siento",
+   "highlight": "siento",
+   "visual": "Tomas incomodo se rasca la cabeza y se encoge de hombros; Valentina herida baja la mirada; camera lenta",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "sad",
+   "keys": [
+    {
+     "id": "valentina",
+     "at": 34,
+     "sfx": "tick",
+     "t": 25.028
+    },
+    {
+     "id": "siento",
+     "at": 36,
+     "sfx": "thump",
+     "t": 26.999
+    }
+   ],
+   "transition": "cut",
+   "t0": 24.778,
+   "t1": 29.938
+  },
+  {
+   "id": "celular",
+   "from": 42,
+   "type": "object",
+   "label": "LA PRUEBA",
+   "title": "Sin fotos ni mi nombre",
+   "highlight": "nombre",
+   "visual": "Primer plano: Valentina llora con una lagrima; tarjeta grande de su celular con galeria vacia y contactos sin Valentina; brillo azul frio",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "sad",
+   "keys": [
+    {
+     "id": "celular",
+     "from": 42,
+     "at": 43,
+     "sfx": "whoosh",
+     "t": 30.391
+    },
+    {
+     "id": "nombre",
+     "at": 50,
+     "sfx": "pop",
+     "t": 33.138
+    }
+   ],
+   "transition": "cut",
+   "t0": 29.938,
+   "t1": 35.419
+  },
+  {
+   "id": "existo",
+   "from": 54,
+   "type": "question",
+   "label": "LA DUDA",
+   "title": "¿Entonces yo existo?",
+   "highlight": "existo",
+   "visual": "Plaza amplia y fria, tinte azul; gente pasa caminando sin mirar a Valentina, que llora sola; signo de interrogacion flotando",
+   "ambience": [
+    "wind",
+    "crowd"
+   ],
+   "mood": "dark",
+   "keys": [
+    {
+     "id": "nadie",
+     "at": 55,
+     "sfx": "whoosh",
+     "t": 35.916
+    },
+    {
+     "id": "existo",
+     "from": 54,
+     "at": 60,
+     "sfx": "thump",
+     "t": 38.11
+    }
+   ],
+   "transition": "cut",
+   "t0": 35.419,
+   "t1": 39.859
+  },
+  {
+   "id": "te_recuerdo",
+   "from": 61,
+   "type": "process",
+   "label": "ALGUIEN ME VE",
+   "title": "Yo sí te recuerdo",
+   "highlight": "recuerdo",
+   "visual": "Luz dorada: aparece Don Julian con su gorra y bigote, sonriendo con ternura y hablando; Valentina lo mira asombrada; destellos y resplandor",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "wonder",
+   "keys": [
+    {
+     "id": "recuerdo",
+     "at": 64,
+     "sfx": "shimmer",
+     "t": 40.741
+    },
+    {
+     "id": "valentina",
+     "at": 65,
+     "sfx": "pop",
+     "t": 41.721
+    }
+   ],
+   "transition": "cut",
+   "t0": 39.859,
+   "t1": 43.195
+  },
+  {
+   "id": "me_conoce",
+   "from": 66,
+   "type": "question",
+   "label": "¿QUIÉN ES?",
+   "title": "¿Usted me conoce?",
+   "highlight": "conoce",
+   "visual": "Valentina fulminada, ojos muy abiertos y boca abierta al hablar; Don Julian sostiene una foto vieja; camera cerca de ella",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "usted",
+     "at": 66,
+     "sfx": "tick",
+     "t": 43.445
+    },
+    {
+     "id": "conoce",
+     "at": 68,
+     "sfx": "pop",
+     "t": 44.342
+    }
+   ],
+   "transition": "cut",
+   "t0": 43.195,
+   "t1": 45.63
+  },
+  {
+   "id": "la_foto",
+   "from": 69,
+   "type": "object",
+   "label": "HACE UN AÑO",
+   "title": "La chica de esta foto",
+   "highlight": "foto",
+   "visual": "Don Julian muestra la foto sepia en grupo (Valentina, Mama, Lucas y Tomas); la camara se acerca a la foto; Valentina curiosa",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "busco",
+     "at": 73,
+     "sfx": "tick",
+     "t": 46.954
+    },
+    {
+     "id": "foto",
+     "at": 79,
+     "sfx": "shimmer",
+     "t": 48.581
+    }
+   ],
+   "transition": "cut",
+   "t0": 45.63,
+   "t1": 49.883
+  },
+  {
+   "id": "esa_soy_yo",
+   "from": 80,
+   "type": "process",
+   "label": "LA FOTO",
+   "title": "¡Esa soy yo!",
+   "highlight": "yo",
+   "visual": "Valentina senala la foto emocionada y habla rapido; destellos sobre cada persona de la foto (Mama, Lucas, Tomas); zoom a la foto",
+   "ambience": [
+    "crowd"
+   ],
+   "mood": "wonder",
+   "keys": [
+    {
+     "id": "esa",
+     "at": 80,
+     "sfx": "hit",
+     "t": 50.133
+    },
+    {
+     "id": "mama",
+     "from": 4,
+     "at": 85,
+     "sfx": "pop",
+     "t": 52.313
+    },
+    {
+     "id": "tomas",
+     "from": 26,
+     "at": 89,
+     "sfx": "tick",
+     "t": 53.791
+    }
+   ],
+   "transition": "cut",
+   "t0": 49.883,
+   "t1": 55.212
+  },
+  {
+   "id": "veinte_anos",
+   "from": 90,
+   "type": "stat",
+   "label": "EL GIRO",
+   "title": "Hace veinte años",
+   "highlight": "veinte",
+   "visual": "Primer plano de la foto vieja: cae el sello rojo HACE 20 ANOS; Don Julian grave habla; luz fria y oscura",
+   "ambience": [
+    "wind"
+   ],
+   "mood": "dark",
+   "keys": [
+    {
+     "id": "foto",
+     "at": 91,
+     "sfx": "tick",
+     "t": 55.841
+    },
+    {
+     "id": "veinte",
+     "at": 95,
+     "sfx": "impact",
+     "t": 56.994
+    }
+   ],
+   "transition": "cut",
+   "t0": 55.212,
+   "t1": 59.154
+  },
+  {
+   "id": "quien_soy",
+   "from": 97,
+   "type": "question",
+   "label": "¿VEINTE AÑOS?",
+   "title": "¿Quién soy?",
+   "highlight": "quién",
+   "visual": "Primer plano de Valentina horrorizada, lagrimas, boca temblando al hablar; push-in lento; tinte azul oscuro",
+   "ambience": [
+    "wind"
+   ],
+   "mood": "tense",
+   "keys": [
+    {
+     "id": "veinte",
+     "at": 97,
+     "sfx": "thump",
+     "t": 59.404
+    },
+    {
+     "id": "quien",
+     "at": 100,
+     "sfx": "hit",
+     "t": 62.624
+    }
+   ],
+   "transition": "cut",
+   "t0": 59.154,
+   "t1": 64.466
+  },
+  {
+   "id": "igual_que_mi_hija",
+   "from": 102,
+   "type": "stat",
+   "label": "LA REVELACIÓN",
+   "title": "Igual que mi hija",
+   "highlight": "hija",
+   "visual": "Don Julian triste con lagrimas muestra el retrato de su hija (identica a Valentina); resplandor dorado sobre el retrato; estudio oscuro",
+   "ambience": [
+    "wind"
+   ],
+   "mood": "sad",
+   "keys": [
+    {
+     "id": "valentina",
+     "at": 104,
+     "sfx": "tick",
+     "t": 65.33
+    },
+    {
+     "id": "hija",
+     "at": 108,
+     "sfx": "shimmer",
+     "t": 67.255
+    }
+   ],
+   "transition": "cut",
+   "t0": 64.466,
+   "t1": 68.605
+  },
+  {
+   "id": "desaparecio",
+   "from": 109,
+   "type": "closing",
+   "label": "CONTINUARÁ…",
+   "title": "Desapareció hace 20 años",
+   "highlight": "Desapareció",
+   "visual": "Plano final en el estudio: Don Julian y Valentina frente a frente, el retrato de la hija entre los dos; acercamiento lento, luz dorada y viñeta oscura; destello y corte",
+   "ambience": [
+    "wind"
+   ],
+   "mood": "epic",
+   "keys": [
+    {
+     "id": "desaparecio",
+     "from": 109,
+     "at": 111,
+     "sfx": "impact",
+     "t": 69.243
+    },
+    {
+     "id": "veinte",
+     "at": 113,
+     "sfx": "shimmer",
+     "t": 70.456
+    }
+   ],
+   "transition": "cut",
+   "t0": 68.605,
+   "t1": 73.173
+  }
+ ],
+ "duration": 73.173
+}
