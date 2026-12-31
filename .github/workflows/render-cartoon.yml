@@ -1,0 +1,357 @@
+name: Cartoon 2.5D (todo en GitHub)
+
+# Renderiza un video del estilo cartoon 2.5D (2.5d_cartoon) sin depender de tu PC:
+#   1) preparar: instala las herramientas gratis (Node 22, Python 3.12, ffmpeg, .venv con faster-whisper + edge-tts,
+#      dependencias del proyecto y del estilo), prepara la voz (respeta el audio propio o lo genera con edge-tts y
+#      pausas de narrador), alinea las palabras con faster-whisper, valida escenas y tipos, arma el storyboard y
+#      reparte el render en trozos (uno por escena).
+#   2) render:   cada runner de GitHub dibuja su trozo en paralelo (los fotogramas coinciden al unirlos).
+#   3) entregar: une los trozos, mezcla voz + musica, revisa el resultado, sube final.mp4 y storyboard.png como
+#      artefactos y los publica en Releases (de ahi los recoge el envio a Telegram).
+# Se lanza a mano: Actions -> "Cartoon 2.5D (todo en GitHub)" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Carpeta del video (dentro de videos/)"
+        required: true
+        default: "hello-cartoon"
+        type: string
+      tag:
+        description: "Etiqueta de la Release (debe ser unica para cada version)"
+        required: true
+        default: "hello-cartoon-v1"
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  VIDEO: ${{ inputs.video }}
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12"
+  HYPERFRAMES_EXPECTED: "0.8.166"
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+      count: ${{ steps.plan.outputs.count }}
+      frames: ${{ steps.plan.outputs.frames }}
+      fps: ${{ steps.plan.outputs.fps }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js 22 (22.18 o mas)
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            styles/2.5d_cartoon/package-lock.json
+
+      - name: Preparar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Instalar ffmpeg (si falta) y mostrar versiones
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          echo "--- herramientas en el runner ---"
+          git --version
+          node --version
+          python --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Guardar en cache el modelo de voz y pip
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+          key: cartoon-voz-faster-whisper-small-pip-${{ runner.os }}
+
+      - name: Instalar dependencias del proyecto (sin cambiar versiones fijadas)
+        run: npm install
+
+      - name: Instalar dependencias del estilo 2.5D (sin cambiar versiones fijadas)
+        run: npm install
+        working-directory: styles/2.5d_cartoon
+
+      - name: Comprobar hyperframes 0.8.166
+        working-directory: styles/2.5d_cartoon
+        run: |
+          set -euo pipefail
+          RAW=$(npx --no-install hyperframes --version | tail -n 1 | tr -d '\r')
+          V=$(printf '%s' "$RAW" | sed -r 's/\x1B\[[0-9;]*[mK]//g')
+          echo "hyperframes $V (esperado ${HYPERFRAMES_EXPECTED})"
+          test "$V" = "${HYPERFRAMES_EXPECTED}"
+
+      - name: Crear .venv en la raiz con faster-whisper y edge-tts
+        run: |
+          set -euo pipefail
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install faster-whisper edge-tts
+          .venv/bin/python -c "import importlib.metadata as m; print('faster-whisper', m.version('faster-whisper'), '| edge-tts', m.version('edge-tts'), '| ctranslate2', m.version('ctranslate2'))"
+
+      - name: Preparar Chrome para el storyboard y la revision
+        run: npx --no-install hyperframes browser ensure
+        working-directory: styles/2.5d_cartoon
+
+      - name: Preparar la voz (audio propio o edge-tts) y alinear las palabras con faster-whisper
+        run: bash .github/scripts/cartoon-voice.sh "videos/${VIDEO}"
+
+      - name: Ver las palabras y sus tiempos
+        run: node core/analyze.ts "videos/${VIDEO}"
+
+      - name: Validar escenas y fecharlas con la voz
+        run: node core/scenes.ts "videos/${VIDEO}"
+
+      - name: Revisar los tipos de TypeScript
+        run: npm run typecheck
+
+      - name: Hacer el storyboard
+        run: node core/storyboard.ts "videos/${VIDEO}"
+
+      - name: Repartir el render en trozos por escena
+        id: plan
+        run: |
+          set -euo pipefail
+          STYLE=$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync(process.argv[1], 'utf8')).style)" "videos/${VIDEO}/scenes.json")
+          echo "estilo del video: $STYLE"
+          test "$STYLE" = "2.5d_cartoon"
+          node .github/scripts/chunk-plan.mjs "videos/${VIDEO}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Empaquetar lo preparado (voz, palabras, escenas, storyboard)
+        run: |
+          set -euo pipefail
+          tar -czf preparado.tar.gz \
+            --exclude="videos/${VIDEO}/render" \
+            --exclude="videos/${VIDEO}/storyboard" \
+            --exclude="videos/${VIDEO}/world" \
+            "videos/${VIDEO}"
+          ls -lh preparado.tar.gz
+
+      - name: Subir lo preparado
+        uses: actions/upload-artifact@v4
+        with:
+          name: preparado
+          path: preparado.tar.gz
+          retention-days: 1
+
+  render:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.preparar.outputs.chunks) }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js 22 (22.18 o mas)
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            styles/2.5d_cartoon/package-lock.json
+
+      - name: Instalar ffmpeg (si falta)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Instalar dependencias del proyecto (sin cambiar versiones fijadas)
+        run: npm install
+
+      - name: Instalar dependencias del estilo 2.5D (sin cambiar versiones fijadas)
+        run: npm install
+        working-directory: styles/2.5d_cartoon
+
+      - name: Comprobar hyperframes 0.8.166
+        working-directory: styles/2.5d_cartoon
+        run: |
+          set -euo pipefail
+          RAW=$(npx --no-install hyperframes --version | tail -n 1 | tr -d '\r')
+          V=$(printf '%s' "$RAW" | sed -r 's/\x1B\[[0-9;]*[mK]//g')
+          echo "hyperframes $V (esperado ${HYPERFRAMES_EXPECTED})"
+          test "$V" = "${HYPERFRAMES_EXPECTED}"
+
+      - name: Descargar y desempaquetar lo preparado
+        uses: actions/download-artifact@v4
+        with:
+          name: preparado
+          path: .
+      - run: tar -xzf preparado.tar.gz
+
+      - name: Preparar Chrome para renderizar
+        run: npx --no-install hyperframes browser ensure
+        working-directory: styles/2.5d_cartoon
+
+      - name: Preparar el trozo ${{ matrix.chunk.i }} (${{ matrix.chunk.scene }})
+        id: build
+        run: node .github/scripts/chunk-build.ts "videos/${VIDEO}" "${{ matrix.chunk.i }}" "${{ matrix.chunk.f0 }}" "${{ matrix.chunk.f1 }}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Renderizar trozo ${{ matrix.chunk.i }} (${{ matrix.chunk.scene }})
+        working-directory: styles/2.5d_cartoon
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/chunks"
+          ./node_modules/.bin/hyperframes render project \
+            --output "$GITHUB_WORKSPACE/chunks/chunk-${{ matrix.chunk.i }}.mp4" \
+            --fps "${{ steps.build.outputs.fps }}" \
+            --quality high
+
+      - name: Comprobar el trozo
+        run: |
+          set -euo pipefail
+          F="chunks/chunk-${{ matrix.chunk.i }}.mp4"
+          ls -lh "$F"
+          N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$F")
+          echo "fotogramas: $N (esperados ${{ steps.build.outputs.frames }})"
+          test "$N" = "${{ steps.build.outputs.frames }}"
+
+      - name: Subir trozo ${{ matrix.chunk.i }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.i }}
+          path: chunks/chunk-${{ matrix.chunk.i }}.mp4
+          retention-days: 1
+
+  entregar:
+    needs: [preparar, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js 22 (22.18 o mas)
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            styles/2.5d_cartoon/package-lock.json
+
+      - name: Instalar ffmpeg (si falta)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Instalar dependencias del proyecto (sin cambiar versiones fijadas)
+        run: npm install
+
+      - name: Instalar dependencias del estilo 2.5D (sin cambiar versiones fijadas)
+        run: npm install
+        working-directory: styles/2.5d_cartoon
+
+      - name: Comprobar hyperframes 0.8.166
+        working-directory: styles/2.5d_cartoon
+        run: |
+          set -euo pipefail
+          RAW=$(npx --no-install hyperframes --version | tail -n 1 | tr -d '\r')
+          V=$(printf '%s' "$RAW" | sed -r 's/\x1B\[[0-9;]*[mK]//g')
+          echo "hyperframes $V (esperado ${HYPERFRAMES_EXPECTED})"
+          test "$V" = "${HYPERFRAMES_EXPECTED}"
+
+      - name: Preparar Chrome para la revision
+        run: npx --no-install hyperframes browser ensure
+        working-directory: styles/2.5d_cartoon
+
+      - name: Descargar y desempaquetar lo preparado (voz, palabras, escenas, storyboard)
+        uses: actions/download-artifact@v4
+        with:
+          name: preparado
+          path: .
+      - run: tar -xzf preparado.tar.gz
+
+      - name: Descargar los trozos renderizados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Unir los trozos
+        run: |
+          set -euo pipefail
+          V="videos/${VIDEO}"
+          mkdir -p "$V/render"
+          : > chunks/list.txt
+          for ((i = 0; i < ${{ needs.preparar.outputs.count }}; i++)); do
+            test -f "chunks/chunk-$i.mp4"
+            echo "file 'chunk-$i.mp4'" >> chunks/list.txt
+          done
+          cat chunks/list.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i chunks/list.txt -c copy -movflags +faststart "$V/render/silent.mp4"
+          ls -lh "$V/render/silent.mp4"
+          N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$V/render/silent.mp4")
+          echo "fotogramas unidos: $N (esperados ${{ needs.preparar.outputs.frames }})"
+          test "$N" = "${{ needs.preparar.outputs.frames }}"
+
+      - name: Musica, voz y revision
+        run: |
+          set -euo pipefail
+          V="videos/${VIDEO}"
+          node core/music.ts "$V"
+          node core/mix.ts "$V" "$V/render/silent.mp4" --music -16
+          node core/review.ts "$V"
+
+      - name: Comprobar el resultado (video 1080x1920 con voz)
+        run: |
+          set -euo pipefail
+          V="videos/${VIDEO}"
+          ls -lh "$V/final.mp4" "$V/report.md" "$V/review/sheet.jpg" "$V/storyboard.png"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height -of default=nw=1 "$V/final.mp4"
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$V/final.mp4")
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$V/final.mp4")
+          A=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$V/final.mp4")
+          echo "video: ${W}x${H} | audio: ${A}"
+          test "$W" = "1080"
+          test "$H" = "1920"
+          test -n "$A"
+          ffmpeg -hide_banner -nostats -i "$V/final.mp4" -map 0:a:0 -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume' || true
+          cat "$V/report.md"
+
+      - name: Subir video final y storyboard como artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-final
+          path: |
+            videos/${{ inputs.video }}/final.mp4
+            videos/${{ inputs.video }}/storyboard.png
+            videos/${{ inputs.video }}/report.md
+            videos/${{ inputs.video }}/review/sheet.jpg
+
+      - name: Publicar en Releases (para descargar o enviar a Telegram)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: "${{ inputs.video }} (${{ inputs.tag }})"
+          body: "Renderizado automatico en GitHub Actions: estilo 2.5D cartoon, voz y musica incluidas. Descarga `final.mp4` para publicarlo o `storyboard.png` para revisar las escenas."
+          files: |
+            videos/${{ inputs.video }}/final.mp4
+            videos/${{ inputs.video }}/storyboard.png
+            videos/${{ inputs.video }}/report.md

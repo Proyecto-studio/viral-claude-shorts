@@ -1,0 +1,39 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Prueba del estilo cartoon (2.5D) con voz de narrador (es-MX-JorgeNeural, edge-tts, pausa de 0.6 s): una calle pintada; el nino entra, saluda de dia y luego se rie en la hora dorada. Sin 'duration' ni 't': los tiempos salen de words.json (faster-whisper) al correr core/scenes.ts.",
+ "scenes": [
+  {
+   "id": "day",
+   "type": "object",
+   "label": "Prueba 2.5D",
+   "title": "¡Todo listo!",
+   "highlight": "listo",
+   "visual": "day: the kid walks along the street, stops and waves; a neighbour smiles",
+   "keys": [
+    {
+     "id": "wave",
+     "at": 3
+    }
+   ],
+   "transition": "cut"
+  },
+  {
+   "id": "sunset",
+   "from": 10,
+   "type": "closing",
+   "label": "Siguiente paso",
+   "title": "Ahora, tu audio",
+   "highlight": "audio",
+   "visual": "golden hour close-up of the kid laughing, a burst of stars; lens blur on the houses",
+   "keys": [
+    {
+     "id": "laugh",
+     "at": 16
+    }
+   ],
+   "transition": "cut"
+  }
+ ]
+}

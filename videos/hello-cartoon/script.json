@@ -1,0 +1,12 @@
+{
+  "language": "es",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "-5%",
+  "notes": "Guion de la prueba hello-cartoon. Lo usa narration.py para generar audio.mp3 y core/transcribe.py como pista para escribir bien las palabras.",
+  "lines": [
+    { "id": "dia", "speaker": "Narrador", "pause": 0.6,
+      "text": "¡Hola! ... Todo está listo para crear tu primer corto animado." },
+    { "id": "tarde", "speaker": "Narrador", "pause": 0.0,
+      "text": "Ahora solo pon tu historia... y deja que cobre vida." }
+  ]
+}

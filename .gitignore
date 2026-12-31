@@ -36,10 +36,10 @@ videos/cartoon-demo/*.mp4
 videos/roblox-demo/storyboard.md
 videos/roblox-demo/world.md
 videos/roblox-demo/world.png
-# the setup's test animation: everyone makes their own
+# the setup's test animations: everyone makes their own
+# (hello-cartoon IS tracked: it is the 2.5D test with narrator that renders in GitHub Actions, see render-cartoon.yml)
 videos/hello/
 videos/hello-3d/
-videos/hello-cartoon/
 videos/hello-roblox/
 **/.hyperframes/
 **/renders/
