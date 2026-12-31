@@ -3,6 +3,8 @@
 Revisión del repositorio **[doorlessai/stickman-video-director](https://github.com/doorlessai/stickman-video-director)**
 (licencia MIT, gratis y de código abierto) con **storyboards de muestra** de cómo se ven sus videos.
 
+> **¿Buscas estilo para una marca de emprendimiento y persistencia?** Mira **[`para-tu-marca/`](para-tu-marca/README.md)**: guía de los 8 estilos gratis, propuesta de marca propia «El Tercer Intento» con Teo y storyboard del episodio 1.
+
 - **Qué es:** una *skill* para agentes de IA (Claude Code, Codex, etc.). No es una web ni un programa con botones: es un paquete de instrucciones, referencias, ejemplos y scripts que tu agente lee y ejecuta para escribir el guion, preparar imágenes, animar, poner voz/subtítulos y renderizar el video.
 - **Cuántos estilos trae:** 25 estilos oficiales (A1–A10 y B1–B15) en dos motores:
 
