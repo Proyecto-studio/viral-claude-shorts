@@ -15,7 +15,7 @@ const SH_FELT: C3 = [0.62, 0.62, 0.7];
 
 export type Build = "adult" | "stout" | "kid";
 /** male/general hair styles for hat: "hair" (see hairOn / hairBehind): short is the original side-parted hair */
-export type HairStyle = "short" | "quiff" | "curly" | "afro" | "long" | "mullet" | "buzz" | "mohawk" | "dreads" | "bun" | "bowl" | "bald";
+export type HairStyle = "short" | "quiff" | "curly" | "afro" | "long" | "mullet" | "buzz" | "mohawk" | "dreads" | "bun" | "bowl" | "bald" | "gentleman";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
@@ -24,6 +24,10 @@ export type Outfit = {
   hairStyle?: HairStyle;
   /** full beard colour (drawn around the jaw; the mouth and moustache go on top) */
   beard?: string;
+  /** suit front: shirt colour (draws a V shirt, lapels in a darker jacket tone and two jacket buttons) */
+  shirt?: string;
+  /** tie colour for the shirt front (knot + blade) */
+  tie?: string;
 };
 type P2 = [number, number];
 
@@ -498,6 +502,18 @@ const hairOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, li
     draw(arc);
     const ps = side ? -1 : facing || 1;
     p.stroke([[cx + ps * 10 * u, cut - 30 * u], [cx + ps * 2 * u, cut - 12 * u]], 1.2 * u);
+  } else if (style === "gentleman") {            // sleek side part: low, neat volume combed across from the parting
+    const cut = hc - 0.34 * H.b;
+    draw(cap(1.04, (_x, y) => y < cut));
+    // swept wave lock lying over the top-right of the cap (drawn after the cap so its own outline reads as a wave)
+    draw(blobPts(cx + s * 0.36 * H.a, hc - 0.76 * H.b, { a: 0.60 * H.a, b: 0.35 * H.b, nTop: 2.0, nBot: 2.2, egg: 0.12 * s, asym: 0.08 * s, rot: rad(-10 * s), noise: 0.008, seed: seed + 33 }, 70), H.a * 0.75);
+    // parting on the left of the picture (the right temple in profile): a crisp crease inside the hair, then comb
+    // lines sweeping across the cap and the wave (all kept inside the silhouette)
+    const px = cx - s * 0.42 * H.a;
+    p.stroke(curve([px, hc - 0.90 * H.b], [px - s * 0.02 * H.a, hc - 0.68 * H.b], [cx - s * 0.48 * H.a, cut + 1 * u], 10), 1.6 * u);
+    p.stroke(curve([px + s * 0.02 * H.a, hc - 0.86 * H.b], [px + s * 0.28 * H.a, hc - 0.92 * H.b], [px + s * 0.62 * H.a, hc - 0.80 * H.b], 12), 1.4 * u);
+    p.stroke(curve([px + s * 0.12 * H.a, hc - 0.66 * H.b], [px + s * 0.46 * H.a, hc - 0.72 * H.b], [px + s * 0.86 * H.a, hc - 0.58 * H.b], 12), 1.3 * u);
+    p.stroke(curve([px + s * 0.32 * H.a, hc - 0.50 * H.b], [px + s * 0.66 * H.a, hc - 0.56 * H.b], [px + s * 0.98 * H.a, hc - 0.44 * H.b], 12), 1.3 * u);
   } else if (style === "buzz") {                 // closely cropped: a close, slightly dusty cap with a high hairline
     const arc = cap(1.02, (_x, y) => y < hc - 0.40 * H.b);
     if (arc.length < 3) return;
@@ -810,6 +826,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   } else {
     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
     p.clip(tp, () => {
+      if (o.shirt) {
+        // suit front: shirt V, tie and notched lapels in a darker jacket tone (plus a breast-pocket edge)
+        const vT = chin + 0.005 * HH, vB = chin + 0.47 * HH, wT = 0.30 * T.a, wL = 0.56 * T.a;
+        const lap = mix(o.jacket, "#000000", 0.24), lapHi = mix(o.jacket, "#ffffff", 0.14);
+        p.poly([[tcx - wT, vT], [tcx + wT, vT], [tcx, vB]], o.shirt, 1.5 * u);
+        if (o.tie) {
+          p.poly([[tcx - 0.052 * T.a, vT + 0.085 * HH], [tcx + 0.052 * T.a, vT + 0.085 * HH], [tcx + 0.098 * T.a, vT + 0.31 * HH], [tcx, vB - 0.012 * HH], [tcx - 0.098 * T.a, vT + 0.31 * HH]], o.tie, 1.5 * u);
+          p.stroke([[tcx, vT + 0.10 * HH], [tcx, vB - 0.04 * HH]], 1 * u, mul(o.tie, [0.72, 0.72, 0.72]));
+          p.poly([[tcx - 0.064 * T.a, vT + 0.014 * HH], [tcx + 0.064 * T.a, vT + 0.014 * HH], [tcx + 0.05 * T.a, vT + 0.085 * HH], [tcx - 0.05 * T.a, vT + 0.085 * HH]], o.tie, 1.5 * u);
+        }
+        for (const sd of [-1, 1]) {
+          p.poly([[tcx + sd * wL, vT - 0.08 * HH], [tcx + sd * wT, vT], [tcx, vB], [tcx + sd * 0.12 * T.a, vB + 0.028 * HH]], lap, 1.6 * u);
+          p.stroke([[tcx + sd * (wL - 0.06 * T.a), vT - 0.035 * HH], [tcx + sd * 0.10 * T.a, vB - 0.004 * HH]], 1.2 * u, lapHi);
+        }
+        p.stroke(curve([tcx + 0.40 * T.a, chin + 0.44 * HH], [tcx + 0.52 * T.a, chin + 0.42 * HH], [tcx + 0.64 * T.a, chin + 0.43 * HH], 6), 2.2 * u, lap);
+        p.poly([[tcx + 0.46 * T.a, chin + 0.43 * HH], [tcx + 0.60 * T.a, chin + 0.42 * HH], [tcx + 0.58 * T.a, chin + 0.385 * HH]], o.shirt, 1.1 * u);
+      }
       if (o.belt) {
         for (const s of [-1, 1]) p.band([[tcx - s * 0.75 * T.a, chin - 0.05 * HH], [tcx + s * 0.8 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
         const xc = tcx + 0.025 * T.a, yc = chin - 0.05 * HH + (torsoBot - 0.1 * HH - (chin - 0.05 * HH)) * (0.75 / 1.55);
@@ -817,7 +850,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
       for (let i = 0; i < 4; i++) {
-        const y = chin + 0.12 * HH + i * 0.2 * HH;
+        const y = o.shirt ? chin + 0.575 * HH + i * 0.18 * HH : chin + 0.12 * HH + i * 0.2 * HH;
+        if (o.shirt && i > 1) break;                 // a suit jacket shows two buttons
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
       }

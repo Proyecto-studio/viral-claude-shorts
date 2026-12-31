@@ -16,3 +16,4 @@
 | 10 | p10 | 19.24 | object | Moño alto |  |
 | 11 | p11 | 21.24 | object | Calvo y barba |  |
 | 12 | p12 | 23.24 | object | Flequillo redondo |  |
+| 13 | p13 | 25.24 | object | Emprendedor |  |

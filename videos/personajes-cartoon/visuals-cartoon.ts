@@ -1,5 +1,6 @@
-// Casting sheet (silent): 12 male characters, one bust portrait per scene, same painted street and framing, a different
-// hairstyle in each. All the hair shapes are part of the cartoon look (CT: hat "hair" + hairStyle/beard).
+// Casting sheet (silent): 13 male characters, one bust portrait per scene, same painted street and framing: twelve
+// different hairstyles plus the entrepreneur (navy suit, tie, gentleman side part). All the hair shapes and the suit
+// front are part of the cartoon look (CT: hat "hair" + hairStyle/beard, shirt/tie).
 type Cast = {
   id: number; expr: import("../../styles/2.5d_cartoon/src/index.ts").Expr; look: number;
   who: import("../../styles/2.5d_cartoon/src/index.ts").Outfit;
@@ -17,6 +18,7 @@ const CAST: Record<string, Cast> = {
   p10: { id: 20, expr: "smile_closed", look: 0.2, who: { jacket: "#6a4fb0", pants: "#2f3a52", boots: "#5a3b2a", buttons: "#f4e3b2", hat: "hair", hairStyle: "bun", hair: "#a0522d", skin: CT.SKINS[2], build: "adult" } },
   p11: { id: 21, expr: "smile", look: 0.1, who: { jacket: "#8a5a34", pants: "#3b3f52", boots: "#3a2a22", buttons: "#f0dfb8", hat: "hair", hairStyle: "bald", beard: "#b9b1a5", moustache: "#f2efe8", skin: CT.SKINS[0], build: "stout" } },
   p12: { id: 22, expr: "smile", look: -0.2, who: { jacket: "#4d8fd6", pants: "#5a4030", boots: "#4a2f22", buttons: "#f4e3b2", hat: "hair", hairStyle: "bowl", hair: "#2b1e1a", skin: CT.SKINS[1], build: "adult" } },
+  p13: { id: 23, expr: "smile", look: 0.2, who: { jacket: "#2b3a67", pants: "#243055", boots: "#3a2a20", buttons: "#d9b65a", hat: "hair", hairStyle: "gentleman", hair: "#3a2a1e", shirt: "#f7f4ec", tie: "#b23a48", skin: CT.SKINS[1], build: "adult" } },
 };
 
 CT.shots(Object.keys(CAST).map((id) => ({ id })), pjcInit, (_t, u, shot) => {

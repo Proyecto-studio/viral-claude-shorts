@@ -2,8 +2,8 @@
  "style": "2.5d_cartoon",
  "fps": 30,
  "format": "9:16",
- "notes": "Hoja de casting (sin voz): 12 personajes masculinos, cada uno con un tipo de pelo distinto, en el mismo encuadre de retrato para elegir al personaje principal. Cada escena es un panel numerado del storyboard.",
- "duration": 24,
+ "notes": "Hoja de casting (sin voz): 12 personajes masculinos con distintos tipos de pelo y un personaje emprendedor con traje, todos en el mismo encuadre de retrato para elegir al personaje principal. Cada escena es un panel numerado del storyboard.",
+ "duration": 26,
  "scenes": [
   {
    "id": "p01",
@@ -136,6 +136,17 @@
    "transition": "cut",
    "t0": 22,
    "t1": 24
+  },
+  {
+   "id": "p13",
+   "type": "object",
+   "label": "Personaje 13",
+   "title": "Emprendedor",
+   "highlight": "Emprendedor",
+   "visual": "hombre emprendedor con traje azul marino, camisa blanca y corbata roja, peinado de caballero con raya al lado, sonrisa amable",
+   "transition": "cut",
+   "t0": 24,
+   "t1": 26
   }
  ]
 }
