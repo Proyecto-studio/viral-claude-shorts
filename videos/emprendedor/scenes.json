@@ -1,0 +1,56 @@
+{
+  "style": "roblox_cartoon",
+  "fps": 30,
+  "format": "9:16",
+  "notes": "Short en español latino sobre emprender en equipo. Estilo Roblox cartoon: personajes de bloques articulados con cabeza redondeada, cara amigable, colores vivos y sombras limpias; escenario de bloques coloridos (estudio IDEA LAB, plaza, mesa con laptop). Reparto desde cast.json: Valentín (emprendedor, traje azul marino y peinado de caballero), Valentina, Mateo, Sofía, Don Raúl y Doña Carmen.",
+  "scenes": [
+    {
+      "id": "idea",
+      "from": 0,
+      "type": "question",
+      "label": "EMPRENDER EN EQUIPO",
+      "title": "¿Una idea... y ahora qué?",
+      "highlight": "idea",
+      "mood": "curious",
+      "ambience": ["wind"],
+      "visual": "Valentín duda con la mano en la barbilla; al decir idea levanta el brazo y estalla una chispa amarilla a su lado, frente al estudio IDEA LAB.",
+      "transition": "cut"
+    },
+    {
+      "id": "equipo",
+      "from": 11,
+      "type": "object",
+      "label": "PASO 1 · EL EQUIPO",
+      "title": "Rodéate de buen equipo",
+      "highlight": "equipo",
+      "mood": "playful",
+      "ambience": ["wind"],
+      "visual": "Valentín y sus amigos Valentina, Mateo y Sofía saludan y celebran en la plaza: cada uno con su color y su peinado de bloques.",
+      "transition": "cut"
+    },
+    {
+      "id": "obra",
+      "from": 31,
+      "type": "process",
+      "label": "PASO 2 · MANOS A LA OBRA",
+      "title": "Crea, prueba y escucha",
+      "highlight": "escucha",
+      "mood": "playful",
+      "ambience": ["wind"],
+      "visual": "Mateo trabaja en la laptop de la mesa y se le ocurre una idea; Valentín presenta y Don Raúl, con lentes y bigote, escucha con la mano en la barbilla.",
+      "transition": "cut"
+    },
+    {
+      "id": "cliente",
+      "from": 45,
+      "type": "closing",
+      "label": "PASO 3 · PRIMER CLIENTE",
+      "title": "Celebra a tu primer cliente",
+      "highlight": "cliente",
+      "mood": "triumphant",
+      "ambience": ["wind"],
+      "visual": "Doña Carmen, la primera clienta, aplaude feliz junto a Valentín; detrás, Valentina, Mateo y Sofía celebran con corazones y destellos.",
+      "transition": "cut"
+    }
+  ]
+}

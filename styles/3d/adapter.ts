@@ -30,7 +30,7 @@ export interface Flavor {
   engine: string;                     // its name in the reports
   label: string;                      // the page title suffix
   world: string; visuals: string;     // the video's files (world3d.ts and visuals3d.ts in 3D)
-  extra?: (proj: string) => string[]; // writes extra scripts into project/ and returns their names (loaded after detail.js)
+  extra?: (proj: string, video: string) => string[]; // writes extra scripts into project/ and returns their names (loaded after detail.js); video is the folder being built
 }
 export const make3D = (F: Flavor): Adapter => {
 const HERE = F.here, PROJ = path.join(HERE, 'project'), PORT = F.port;
@@ -53,7 +53,7 @@ const adapter: Adapter = {
     const theme = [HERE, ENGINE].map((d) => path.join(d, 'theme.css')).find((f) => fs.existsSync(f))!;
     fs.copyFileSync(theme, path.join(PROJ, 'theme.css'));
     for (const f of ['engine', 'library', 'detail']) fs.writeFileSync(path.join(PROJ, `${f}.js`), toJs(ESB(), path.join(ENGINE, `${f}.ts`)));
-    const extra = F.extra ? F.extra(PROJ) : [];
+    const extra = F.extra ? F.extra(PROJ, v) : [];
     // the video's world (reusable pieces, their states, sets, camera moves) and its scenes
     for (const [src, out] of [[F.world, 'world.js'], [F.visuals, 'visuals.js']]) { const f = path.join(v, src); fs.writeFileSync(path.join(PROJ, out), fs.existsSync(f) ? toJs(ESB(), f) : ''); }
     fs.rmSync(path.join(PROJ, 'assets'), { recursive: true, force: true });

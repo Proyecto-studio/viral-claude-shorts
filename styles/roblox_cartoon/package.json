@@ -1,0 +1,20 @@
+{
+  "name": "style-roblox_cartoon",
+  "private": true,
+  "type": "module",
+  "description": "Roblox cartoon style: articulated block characters (rounded cylindrical heads, simple friendly faces, vivid colours, clean shadows) as lit cards in the 3D style's engine. Runs on HyperFrames + Three.js + postprocessing.",
+  "scripts": {
+    "preview": "hyperframes preview project --port 3005",
+    "render": "hyperframes render project"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.166",
+    "postprocessing": "6.36.4",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.169.0"
+  }
+}

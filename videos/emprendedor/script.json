@@ -1,0 +1,31 @@
+{
+  "language": "es",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "-5%",
+  "pitch": "+0Hz",
+  "lead": 0.4,
+  "tail": 0.9,
+  "notes": "Narración cercana y cálida para un short de emprendimiento en equipo. Una línea por escena; las pausas (comas, puntos suspensivos y 0.65 s entre escenas) las marca la voz y ffmpeg.",
+  "lines": [
+    {
+      "id": "idea",
+      "text": "¿Tienes una idea brillante... pero todavía no sabes por dónde empezar?",
+      "pause": 0.65
+    },
+    {
+      "id": "equipo",
+      "text": "No estás solo. Reúne a tu equipo: alguien que diseñe, alguien que programe... y alguien que te comparta su experiencia.",
+      "pause": 0.65
+    },
+    {
+      "id": "obra",
+      "text": "Dividan las tareas, prueben pronto... y escuchen de verdad lo que el cliente necesita.",
+      "pause": 0.65
+    },
+    {
+      "id": "cliente",
+      "text": "Cuando tu primer cliente sonríe, celebren juntos... y prepárense para el siguiente paso.",
+      "pause": 0.0
+    }
+  ]
+}
