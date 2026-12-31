@@ -14,6 +14,7 @@
       "mood": "curious",
       "ambience": ["wind"],
       "visual": "Valentín duda con la mano en la barbilla; al decir idea levanta el brazo y estalla una chispa amarilla a su lado, frente al estudio IDEA LAB.",
+      "keys": [{ "id": "idea", "at": 2 }],
       "transition": "cut"
     },
     {
@@ -38,6 +39,7 @@
       "mood": "playful",
       "ambience": ["wind"],
       "visual": "Mateo trabaja en la laptop de la mesa y se le ocurre una idea; Valentín presenta y Don Raúl, con lentes y bigote, escucha con la mano en la barbilla.",
+      "keys": [{ "id": "prueben", "at": 34 }],
       "transition": "cut"
     },
     {
@@ -50,6 +52,7 @@
       "mood": "triumphant",
       "ambience": ["wind"],
       "visual": "Doña Carmen, la primera clienta, aplaude feliz junto a Valentín; detrás, Valentina, Mateo y Sofía celebran con corazones y destellos.",
+      "keys": [{ "id": "sonrie", "at": 49 }],
       "transition": "cut"
     }
   ]
