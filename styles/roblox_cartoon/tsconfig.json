@@ -1,6 +1,8 @@
 {
   // The browser side: the 3D engine and library (shared with styles/3d), the block look in src/ (bundled into the
   // global RB by bundle.ts) and each video's world-roblox.ts and visuals-roblox.ts, plain scripts that share globals.
+  // src/index.ts re-exports the shared look of styles/2.5d_cartoon: the paths below resolve `three` and `postprocessing`
+  // from THIS style's node_modules, so the old style does not need to be installed.
   "compilerOptions": {
     "target": "es2022",
     "lib": ["es2022", "dom"],
@@ -10,7 +12,12 @@
     "noEmit": true,
     "strict": true,
     "skipLibCheck": true,
-    "types": ["gsap"]
+    "types": ["gsap"],
+    "paths": {
+      "three": ["./node_modules/@types/three/index.d.ts"],
+      "three/examples/jsm/utils/BufferGeometryUtils.js": ["./node_modules/@types/three/examples/jsm/utils/BufferGeometryUtils.d.ts"],
+      "postprocessing": ["./node_modules/postprocessing/build/types/index.d.cts"]
+    }
   },
   "include": ["../3d/globals.d.ts", "three-global.d.ts", "globals.d.ts", "../3d/library.ts", "../3d/detail.ts", "../3d/engine.ts", "src/*.ts",
     "../../videos/*/world-roblox.ts", "../../videos/*/visuals-roblox.ts"]
