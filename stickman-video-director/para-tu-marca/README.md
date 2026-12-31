@@ -38,9 +38,10 @@ Lo segundo, pero en este orden:
 | `01-idea-marca-propia-teo.jpg` | Concepto original de marca: personaje Teo, mundo, promesa, fórmula, 6 ideas de episodios y plan de 30 días. |
 | `02-storyboard-episodio-1-el-primer-no.jpg` | Storyboard de ejemplo del episodio 1 «El primer NO» (35 s, vertical 9:16, 6 escenas con narración). |
 | `03-…` a `10-…` | Copias de los storyboards de los 8 estilos gratis (los originales están en `../storyboards/`). Recomendados primero: B15, B13, B11, B14; luego B9, B12, B7, B3. |
-| `11-storyboard-b11-en-3d-el-frasco-vacio.jpg` | Cómo se vería un episodio con la fórmula de B11 (Juegos mentales) pasado a tu estilo 3D con Teo: «El frasco vacío» (30 s, vertical 9:16, 6 escenas). |
+| `11-storyboard-b11-en-3d-el-frasco-vacio.jpg` | Primera prueba: cómo se vería un episodio con la fórmula de B11 (Juegos mentales) pasado a un estilo 3D cálido con Teo: «El frasco vacío» (30 s, vertical 9:16, 6 escenas). |
+| `12-storyboard-b11-en-estilo-3d-de-antes-el-frasco-vacio.jpg` | El mismo episodio «El frasco vacío» con el estilo `3d` que el repo tenía antes de pan-duro (low-poly mate, el de «aviones»): cielo claro, pinos cono, nubes icosaedro y los rótulos del tema 3D (etiqueta roja, título con la palabra clave en recuadro azul y tarjeta de dato). |
 
-Las láminas 00, 01 y 02 y el personaje Teo fueron **diseñados y dibujados para esta propuesta** (Pillow/Python, $0). No son capturas del repositorio ni un render final: son guiones visuales para decidir el estilo antes de producir.
+Las láminas 00, 01, 02, 11 y 12 y el personaje Teo fueron **diseñados y dibujados para esta propuesta** (Pillow/Python, $0). No son capturas del repositorio ni un render final: son guiones visuales para decidir el estilo antes de producir.
 
 ## Plan de 30 días para arrancar
 
