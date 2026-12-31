@@ -1,0 +1,141 @@
+{
+ "style": "2.5d_cartoon",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Hoja de casting (sin voz): 12 personajes masculinos, cada uno con un tipo de pelo distinto, en el mismo encuadre de retrato para elegir al personaje principal. Cada escena es un panel numerado del storyboard.",
+ "duration": 24,
+ "scenes": [
+  {
+   "id": "p01",
+   "type": "object",
+   "label": "Personaje 1",
+   "title": "Corto con raya",
+   "highlight": "raya",
+   "visual": "hombre joven de pelo corto castaño con raya al lado y bigote fino, chaqueta verde azulada, sonrisa tranquila",
+   "transition": "cut",
+   "t0": 0,
+   "t1": 2
+  },
+  {
+   "id": "p02",
+   "type": "object",
+   "label": "Personaje 2",
+   "title": "Copete alto",
+   "highlight": "Copete",
+   "visual": "hombre de pelo negro con copete alto peinado hacia arriba, chaqueta roja, sonrisa amplia",
+   "transition": "cut",
+   "t0": 2,
+   "t1": 4
+  },
+  {
+   "id": "p03",
+   "type": "object",
+   "label": "Personaje 3",
+   "title": "Rizos",
+   "highlight": "Rizos",
+   "visual": "hombre de pelo castaño rojizo rizado, chaqueta verde, sonrisa amable",
+   "transition": "cut",
+   "t0": 4,
+   "t1": 6
+  },
+  {
+   "id": "p04",
+   "type": "object",
+   "label": "Personaje 4",
+   "title": "Afro",
+   "highlight": "Afro",
+   "visual": "hombre de piel morena con un afro negro grande y redondo, bigote, chaqueta mostaza, sonrisa amplia",
+   "transition": "cut",
+   "t0": 6,
+   "t1": 8
+  },
+  {
+   "id": "p05",
+   "type": "object",
+   "label": "Personaje 5",
+   "title": "Pelo largo",
+   "highlight": "largo",
+   "visual": "hombre de pelo largo y rubio hasta los hombros, chaqueta azul rey, sonrisa serena",
+   "transition": "cut",
+   "t0": 8,
+   "t1": 10
+  },
+  {
+   "id": "p06",
+   "type": "object",
+   "label": "Personaje 6",
+   "title": "Estilo mullet",
+   "highlight": "mullet",
+   "visual": "hombre corpulento con corte mullet castaño claro y bigote, chaqueta de mezclilla, sonrisa pícara",
+   "transition": "cut",
+   "t0": 10,
+   "t1": 12
+  },
+  {
+   "id": "p07",
+   "type": "object",
+   "label": "Personaje 7",
+   "title": "Rapado y barba",
+   "highlight": "barba",
+   "visual": "hombre corpulento de pelo rapado y barba completa oscura, chaqueta verde oliva, expresión seria y amable",
+   "transition": "cut",
+   "t0": 12,
+   "t1": 14
+  },
+  {
+   "id": "p08",
+   "type": "object",
+   "label": "Personaje 8",
+   "title": "Mohicano",
+   "highlight": "Mohicano",
+   "visual": "hombre de pelo negro con cresta mohicana puntiaguda y lados rapados, chaqueta negra, sonrisa rebelde",
+   "transition": "cut",
+   "t0": 14,
+   "t1": 16
+  },
+  {
+   "id": "p09",
+   "type": "object",
+   "label": "Personaje 9",
+   "title": "Rastas",
+   "highlight": "Rastas",
+   "visual": "hombre de piel morena clara con rastas largas y cinta roja en la cabeza, chaqueta esmeralda, sonrisa relajada",
+   "transition": "cut",
+   "t0": 16,
+   "t1": 18
+  },
+  {
+   "id": "p10",
+   "type": "object",
+   "label": "Personaje 10",
+   "title": "Moño alto",
+   "highlight": "Moño",
+   "visual": "hombre joven de pelo castaño rojizo recogido en un moño alto, chaqueta morada, sonrisa serena",
+   "transition": "cut",
+   "t0": 18,
+   "t1": 20
+  },
+  {
+   "id": "p11",
+   "type": "object",
+   "label": "Personaje 11",
+   "title": "Calvo y barba",
+   "highlight": "Calvo",
+   "visual": "hombre mayor calvo con barba y bigote blancos, corpulento, chaqueta café, sonrisa cálida",
+   "transition": "cut",
+   "t0": 20,
+   "t1": 22
+  },
+  {
+   "id": "p12",
+   "type": "object",
+   "label": "Personaje 12",
+   "title": "Flequillo redondo",
+   "highlight": "Flequillo",
+   "visual": "hombre joven con corte tazón de flequillo recto y redondeado, pelo negro, chaqueta azul cielo, sonrisa tímida",
+   "transition": "cut",
+   "t0": 22,
+   "t1": 24
+  }
+ ]
+}

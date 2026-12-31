@@ -20,7 +20,8 @@ import { Batch, lam, house as houseB, addVeg, boxGeo, V, type VegKind } from "./
 
 export { Pen, NOINK, Batch, boxGeo };
 export { KID, PARENT, OFFICER, SKIN, SKINS, INK, townsfolk, soldier, mix, shade, mul } from "./toon";
-export type { Outfit, Expr, FrontOpts, SideOpts, VegKind };
+export type { Outfit, Expr, FrontOpts, SideOpts, HairStyle } from "./toon";
+export type { VegKind } from "./build";
 export * as paint from "./paint";
 
 type V3 = [number, number, number];
