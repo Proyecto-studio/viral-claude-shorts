@@ -14,10 +14,13 @@
    "keys": [
     {
      "id": "wave",
-     "at": 3
+     "at": 3,
+     "t": 2.16
     }
    ],
-   "transition": "cut"
+   "transition": "cut",
+   "t0": 0,
+   "t1": 4.91
   },
   {
    "id": "sunset",
@@ -30,10 +33,14 @@
    "keys": [
     {
      "id": "laugh",
-     "at": 16
+     "at": 16,
+     "t": 7.08
     }
    ],
-   "transition": "cut"
+   "transition": "cut",
+   "t0": 4.91,
+   "t1": 9.163
   }
- ]
+ ],
+ "duration": 9.163
 }
